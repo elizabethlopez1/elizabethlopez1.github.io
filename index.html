@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bitácora de Comandos Linux</title>
+  <!-- FONT AWESOME PARA ICONOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f9fa; color: #212529; margin: 40px; }
+    h1, h2, h3 { color: #004085; }
+    pre { background: #e2e3e5; padding: 10px; border-left: 5px solid #6c757d; overflow-x: auto; }
+    nav { background: #cce5ff; padding: 15px; margin-bottom: 30px; border-radius: 8px; }
+    a { color: #007bff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    section { margin-bottom: 50px; }
+    i { margin-right: 6px; color: #007bff; }
+  </style>
+</head>
+<body>
+  <h1><i class="fa-solid fa-book"></i> Bitácora de Comandos Útiles: Administración Linux</h1>
+  <p><strong>Autor:</strong> Sonia Elizabeth Lopez Martinez</p>
+  <p><strong>Fecha:</strong> 10 de Agosto del 2025</p>
+  <p><strong>Objetivo:</strong> Proporcionar una guía práctica para estudiantes que se inician en Linux.</p>
+
+  <nav>
+    <h2><i class="fa-solid fa-bookmark"></i> Índice</h2>
+    <ul>
+      <li><a href="#usuarios"><i class="fas fa-user"></i> Gestión de Usuarios</a></li>
+      <li><a href="#permisos"><i class="fas fa-shield-alt"></i> Permisos y Propiedades</a></li>
+      <li><a href="#red"><i class="fas fa-globe"></i> Administración de Red</a></li>
+      <li><a href="#procesos"><i class="fas fa-cogs"></i> Gestión de Procesos</a></li>
+      <li><a href="#archivos"><i class="fa-solid fa-folder-open"></i> Archivos y Directorios</a></li>
+      <li><a href="#paquetes"><i class="fas fa-download"></i> Paquetes y Actualizaciones</a></li>
+    </ul>
+  </nav>
+
+  <section id="usuarios">
+    <h2><i class="fas fa-user"></i> Gestión de Usuarios</h2>
+    <pre>sudo adduser juan</pre>
+    <p>Crea un nuevo usuario llamado <strong>juan</strong>.</p>
+    <pre>sudo usermod -aG sudo juan</pre>
+    <p>Agrega a juan al grupo sudo para privilegios administrativos.</p>
+    <pre>cut -d: -f1 /etc/passwd</pre>
+    <p>Lista los nombres de usuario registrados en el sistema.</p>
+    <img src="imagenes/usuario1.png" alt="usuarios" width="600"><br>
+    <img src="imagenes/usuario3.png" alt="usuarios" width="600"><br>
+    <img src="imagenes/usuario4.png" alt="usuarios" width="600"><br>
+  </section>
+
+  <section id="permisos">
+    <h2><i class="fas fa-shield-alt"></i> Permisos y Propiedades</h2>
+    <pre>ls -l archivo.txt</pre>
+    <p>Visualiza los permisos, propietario y grupo de un archivo.</p>
+    <pre>sudo chown juan:juan archivo.sh</pre>
+    <p>Establece como propietario y grupo a juan.</p>
+    <pre>sudo chmod u+x archivo.sh</pre>
+    <p>Agrega permiso de ejecución al propietario.</p>
+    <pre>chmod 755 archivo.sh</pre>
+    <p>Asigna permisos rwxr al usuario, y xr al grupo y otros.</p>
+    <img src="imagenes/permisos1.png" alt="permisos" width="600"><br>
+    <img src="imagenes/permisos2.png" alt="permisos" width="600"><br>
+    <img src="imagenes/permisos3.png" alt="permisos" width="600"><br>
+  </section>
+
+  <section id="red">
+    <h2><i class="fas fa-globe"></i> Administración de Red</h2>
+    <pre>ip address</pre>
+    <p>Muestra todas las interfaces de red y sus direcciones IP.</p>
+    <pre>ping -c 2 google.com</pre>
+    <p>Prueba la conectividad con internet y envia 2 paquetes de red.</p>
+    <pre>ip route</pre>
+    <p>Visualiza la tabla de rutas del sistema.</p>
+    <img src="imagenes/red1.png" alt="red" width="600"><br>
+    <img src="imagenes/red2.png" alt="red" width="600"><br>
+    <img src="imagenes/red3.png" alt="red" width="600"><br>
+  </section>
+
+  <section id="procesos">
+    <h2><i class="fas fa-cogs"></i> Gestión de Procesos</h2>
+    <pre>ps aux</pre>
+    <p>Muestra todos los procesos que se están ejecutando en el sistema con detalles.</p>
+    <pre>sudo kill -9 1</pre>
+    <p>Termina el proceso con PID 123 - Recomendable en una máquina de prueba.</p>
+    <pre>top</pre>
+    <p>Supervisa procesos en tiempo real.</p>
+    <img src="imagenes/procesos1.png" alt="procesos" width="600"><br>
+    <img src="imagenes/procesos2.png" alt="procesos" width="600"><br>
+  </section>
+
+  <section id="archivos">
+    <h2><i class="fa-solid fa-folder-open"></i> Gestión de Archivos y Directorios</h2>
+    <pre>touch nuevo.txt</pre>
+    <p>Crea un archivo vacío llamado nuevo.txt</p>
+    <pre>mkdir nueva_carpeta</pre>
+    <p>Crea una carpeta nueva.</p>
+    <pre>cp archivo.txt copia.txt</pre>
+    <p>	Copia el documento archivo.txt a copia.txt.</p>
+    <pre>mv archivo.txt nueva_carpeta/</pre>
+    <p>Mueve archivo.txt al directorio nueva_carpeta/, o lo renombra si se especifica otro nombre.</p>
+    <pre>find /home -name "*.txt"</pre>
+    <p>Busca archivos con extensión .txt en /home</p>
+    <img src="imagenes/archivos1.png" alt="archivos" width="600"><br>
+    <img src="imagenes/archivo2.png" alt="archivos" width="600"><br>
+    <img src="imagenes/archivo3.png" alt="archivos" width="150"><br>
+    <img src="imagenes/archivo4.png" alt="archivos" width="600"><br>
+    <img src="imagenes/archivo5.png" alt="archivos" width="100"><br>
+    <img src="imagenes/archivo6.png" alt="archivos" width="600"><br>
+    <img src="imagenes/archivo7.png" alt="archivos" width="150"><br>
+    <img src="imagenes/archivo8.png" alt="archivos" width="600"><br>
+    <img src="imagenes/archivo9.png" alt="archivos" width="600"><br>
+  </section>
+
+  <section id="paquetes">
+    <h2><i class="fas fa-download"></i> Gestión de Paquetes</h2>
+    <pre>sudo apt update</pre>
+    <p>Actualiza la lista de paquetes disponibles desde los repositorios.</p>
+    <pre>sudo apt upgrade</pre>
+    <p>Instala las últimas versiones de los paquetes instalados (si están disponibles).</p>
+    <img src="imagenes/paquetes1.png" alt="paquetes" width="600"><br>
+    <img src="imagenes/paquetes2.png" alt="paquetes" width="600"><br>
+  </section>
+
+  <section id="conclusion">
+  <h2><i class="fas fa-check-circle"></i> Conclusión</h2>
+  <p style="display:block; margin-top:10px; max-width:700px; line-height:1.6; font-size:1.1em;">
+    Esta bitácora es una guía práctica para futuros estudiantes que desean aprender Linux, facilitando
+     la comprensión de comandos esenciales y su aplicación en el día a día.
+  </p>
+  </section>
+</body>
+</html>
